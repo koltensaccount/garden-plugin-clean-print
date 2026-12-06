@@ -1,23 +1,18 @@
 .dg-print-heading { display: none; }
-.dg-print-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 4px !important;
-  border: 0 !important;
-  border-radius: 4px;
-  background: transparent !important;
-  color: var(--text-muted) !important;
-  box-shadow: none !important;
-  opacity: 0.65;
-  cursor: pointer;
+.dg-nav-tools-footer > .dg-print-button {
+  opacity: 1;
+  transition: color 120ms ease, background-color 120ms ease;
 }
-.dg-print-button:hover { opacity: 1; }
-.dg-print-button .lucide { width: 16px; height: 16px; }
-.dg-print-button .lucide + span { display: none; }
-.dg-print-button:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+.dg-nav-tools-footer > .dg-print-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dg-nav-tools-footer > .dg-print-button:not(:disabled):hover {
+    color: var(--text-normal, currentColor);
+    background: var(--background-modifier-hover, rgb(128 128 128 / 12%));
+  }
+}
 .dg-print-dialog {
   width: min(1040px, calc(100vw - 32px));
   max-height: calc(100dvh - 40px);
@@ -27,56 +22,143 @@
   border-radius: 8px;
   background: var(--background-primary, #fff);
   color: var(--text-normal, #111);
+  color-scheme: light dark;
+  accent-color: var(--interactive-accent, #367662);
   overflow: auto;
 }
+.theme-dark .dg-print-dialog { color-scheme: dark; }
+.theme-light .dg-print-dialog { color-scheme: light; }
 .dg-print-dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.dg-print-dialog,
+.dg-print-dialog :is(button, input, select) { font-family: inherit; }
+.dg-print-dialog :is(button, input, select, summary):focus-visible {
+  outline: 2px solid var(--interactive-accent, #367662);
+  outline-offset: 2px;
+}
 .dg-print-layout { display: grid; grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); gap: 28px; align-items: start; }
 .dg-print-layout > form { min-width: 0; }
-.dg-print-advanced { margin-top: 20px; border-top: 1px solid var(--background-modifier-border); padding-top: 14px; }
-.dg-print-advanced summary { cursor: pointer; font-size: 13px; }
-.dg-print-advanced .dg-print-checks { margin-top: 16px; }
-.dg-print-preview h3 { margin: 0 0 12px !important; font-size: 14px !important; }
-.dg-print-preview { min-width: 0; }
-.dg-print-preview-viewport { height: min(650px, 72vh); overflow: auto; padding: 16px; box-sizing: border-box; background: #e8ecef; border: 1px solid #c4ccd3; border-radius: 4px; }
-.dg-print-preview-scaled { position: relative; margin: 0 auto; background: white; overflow: hidden; }
-.dg-print-preview iframe { position: absolute; inset: 0 auto auto 0; border: 0; max-width: none; transform-origin: 0 0; pointer-events: none; background: white; }
-@media (max-width: 780px) { .dg-print-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; } .dg-print-preview-viewport { height: 360px; } }
-.dg-print-dialog h2 { margin: 0 0 4px !important; font-size: 20px !important; }
-.dg-print-note-name { margin: 0 0 20px; color: var(--text-muted); font-size: 13px; overflow-wrap: anywhere; }
-.dg-print-dialog, .dg-print-dialog :is(button, input, select) { font-family: inherit; }
+.dg-print-dialog h2 { margin: 0 0 4px; font-size: 20px; line-height: 1.3; }
+.dg-print-note-name { margin: 0 0 18px; color: var(--text-muted, #666); font-size: 13px; overflow-wrap: anywhere; }
+.dg-print-preset { display: flex; align-items: center; justify-content: space-between; margin: 0 0 14px; gap: 12px; font-size: 13px; }
+.dg-print-preset select { max-width: 68%; }
+.dg-print-dialog select {
+  background: var(--background-secondary, #f2f4f7);
+  color: var(--text-normal, #111);
+  border: 1px solid var(--background-modifier-border, #777);
+  border-radius: 6px;
+  padding: 6px 10px;
+  min-height: 36px;
+  font-size: 13px;
+  box-sizing: border-box;
+}
 .dg-print-paper-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .dg-print-paper-fields label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
 .dg-print-paper-fields select { width: 100%; min-width: 0; }
-.dg-print-size { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 20px 0; font-size: 13px; }
+.dg-print-size { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 18px 0; font-size: 13px; }
 .dg-print-size > span { display: flex; align-items: center; gap: 10px; }
-.dg-print-size input { width: 140px; max-width: 35vw; }
-.dg-print-size output { min-width: 34px; font-variant-numeric: tabular-nums; }
-.dg-print-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; font-size: 13px; }
-.dg-print-checks label { display: flex; align-items: center; gap: 8px; }
-.dg-print-checks input { margin: 0; flex-shrink: 0; }
-.dg-print-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
-.dg-print-actions button { display: inline-flex; align-items: center; gap: 6px; }
+.dg-print-size input { width: 140px; max-width: 35vw; min-height: 36px; cursor: pointer; accent-color: var(--interactive-accent, #367662); }
+.dg-print-size output { min-width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
+.dg-print-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; font-size: 13px; }
+.dg-print-checks label { display: flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+.dg-print-checks input { margin: 0; width: 16px; height: 16px; flex-shrink: 0; cursor: pointer; accent-color: var(--interactive-accent, #367662); }
+.dg-print-advanced { margin-top: 16px; border-top: 1px solid var(--background-modifier-border, rgb(128 128 128 / 30%)); padding-top: 10px; }
+.dg-print-advanced summary { display: flex; align-items: center; min-height: 36px; cursor: pointer; font-size: 13px; font-weight: 500; }
+.dg-print-advanced .dg-print-checks { margin-top: 8px; }
+.dg-print-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.dg-print-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
 .dg-print-actions .lucide { width: 14px; height: 14px; }
-.dg-print-submit { background: var(--interactive-accent) !important; color: var(--text-on-accent) !important; }
+.dg-print-dialog .dg-print-cancel {
+  background: var(--background-secondary, #f2f4f7);
+  color: var(--text-normal, #111);
+  border: 1px solid var(--background-modifier-border, #777);
+}
+.dg-print-dialog .dg-print-submit {
+  background: var(--interactive-accent, #367662);
+  color: var(--text-on-accent, #fff);
+  border: 1px solid transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dg-print-dialog .dg-print-cancel:hover { filter: brightness(0.95); }
+  .dg-print-dialog .dg-print-submit:hover { filter: brightness(1.06); }
+}
+.dg-print-preview { min-width: 0; }
+.dg-print-preview h3 { margin: 0 0 12px; font-size: 14px; font-weight: 600; }
+.dg-print-preview-viewport {
+  height: min(650px, 72vh);
+  overflow: auto;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--background-secondary, #e8ecef);
+  border: 1px solid var(--background-modifier-border, #c4ccd3);
+  border-radius: 6px;
+}
+.dg-print-preview-scaled {
+  position: relative;
+  margin: 0 auto;
+  background: var(--dg-print-paper, #fff);
+  overflow: hidden;
+  border: 1px solid rgb(128 128 128 / 22%);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 16%);
+}
+.dg-print-preview iframe {
+  position: absolute;
+  inset: 0 auto auto 0;
+  border: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  pointer-events: none;
+  background: var(--dg-print-paper, #fff);
+}
+@media (max-width: 780px) {
+  .dg-print-dialog { padding: 16px; }
+  .dg-print-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .dg-print-preview { order: -1; }
+  .dg-print-preview-viewport { height: 220px; padding: 12px; }
+  .dg-print-actions {
+    position: sticky;
+    bottom: -16px;
+    background: var(--background-primary, #fff);
+    padding: 12px 0 4px;
+    margin-top: 16px;
+    border-top: 1px solid var(--background-modifier-border, rgb(128 128 128 / 25%));
+  }
+}
 @media (max-width: 360px) {
   .dg-print-paper-fields, .dg-print-checks { grid-template-columns: 1fr; }
+  .dg-print-size { flex-direction: column; align-items: stretch; gap: 8px; }
+  .dg-print-size > span { width: 100%; }
+  .dg-print-size input { flex: 1 1 auto; width: 100%; max-width: none; }
 }
 
 @media print {
-  html body.dg-print-clean.dg-rp-width-selected main.content:not(.canvas-page) { max-width: none !important; }
-  html:has(body.dg-print-clean),
-  html body.dg-print-clean {
+  html:not(.dg-note-locked) body.dg-print-clean.dg-rp-width-selected main.content:not(.canvas-page) { max-width: none !important; }
+  html:not(.dg-note-locked):has(body.dg-print-clean),
+  html:not(.dg-note-locked) body.dg-print-clean {
     background: var(--dg-print-paper, #fff) !important;
-    color: #111 !important;
-    color-scheme: light !important;
-    height: auto !important;
-    min-height: 0 !important;
+    color: var(--dg-print-ink, #111) !important;
+    color-scheme: var(--dg-print-color-scheme, light) !important;
     overflow: visible !important;
     margin: 0 !important;
     padding: 0 !important;
   }
-  html body.dg-print-clean > :not(main.content) { display: none !important; }
-  html body.dg-print-clean main.content:not(.canvas-page) {
+  html:not(.dg-note-locked):has(body.dg-print-clean:not(.dg-print-preview)),
+  html:not(.dg-note-locked) body.dg-print-clean:not(.dg-print-preview) {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  html:not(.dg-note-locked) body.dg-print-clean > :not(main.content):not(:has(main.content)) { display: none !important; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content:not(.canvas-page) {
     position: static !important;
     display: block !important;
     width: auto !important;
@@ -100,44 +182,48 @@
     --background-secondary-alt: #f4f5f6 !important;
     --background-secondary: #fff !important;
   }
-  html body.dg-print-clean main.content,
-  html body.dg-print-clean main.content * {
+  html:not(.dg-note-locked) body.dg-print-clean main.content,
+  html:not(.dg-note-locked) body.dg-print-clean main.content * {
     box-sizing: border-box !important;
     color: var(--dg-print-element-ink, var(--dg-print-ink, #111)) !important;
-
     box-shadow: none !important;
     text-shadow: none !important;
     overflow-wrap: anywhere;
     max-width: 100% !important;
   }
-  html body.dg-print-clean main.content *:not(.callout) {
+  html:not(.dg-note-locked) body.dg-print-clean main.content *:not(.callout) {
     background-color: transparent !important;
     background-image: none !important;
   }
-  html body.dg-print-clean.dg-print-theme-colors main.content,
-  html body.dg-print-clean.dg-print-theme-colors main.content * { color: var(--dg-print-theme-color, var(--dg-print-ink, #111)) !important; }
-  html body.dg-print-clean.dg-print-theme-font main.content,
-  html body.dg-print-clean.dg-print-theme-font main.content * { font-family: var(--dg-print-theme-font, Arial) !important; }
-  html body.dg-print-clean.dg-print-theme-background main.content * { background-color: var(--dg-print-theme-background, transparent) !important; background-image: var(--dg-print-theme-image, none) !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  html body.dg-print-clean main.content > header,
-  html body.dg-print-clean main.content .giscus,
-  html body.dg-print-clean main.content iframe,
-  html body.dg-print-clean main.content video,
-  html body.dg-print-clean main.content audio,
-  html body.dg-print-clean main.content button { display: none !important; }
-  html body.dg-print-clean .dg-print-heading { display: block; margin-bottom: 18pt; }
-  html body.dg-print-clean .dg-print-heading h1 { font-size: 1.8em !important; margin: 0 0 8pt !important; }
-  html body.dg-print-clean.dg-print-no-title .dg-print-heading h1 { display: none !important; }
-  html body.dg-print-clean .dg-print-date { display: none; margin: 0; font-size: 9pt; }
-  html body.dg-print-clean.dg-print-with-date .dg-print-date { display: block; }
-  html body.dg-print-clean.dg-print-no-title:not(.dg-print-with-date) .dg-print-heading { display: none; }
-  html body.dg-print-clean main.content h1 { font-size: 1.7em !important; }
-  html body.dg-print-clean main.content h2 { font-size: 1.4em !important; border-bottom: 1px solid #bbb !important; padding-bottom: 3pt !important; }
-  html body.dg-print-clean main.content h3 { font-size: 1.2em !important; }
-  html body.dg-print-clean main.content h4,
-  html body.dg-print-clean main.content h5,
-  html body.dg-print-clean main.content h6 { font-size: 1em !important; }
-  html body.dg-print-clean main.content :is(h1,h2,h3,h4,h5,h6) {
+  html:not(.dg-note-locked) body.dg-print-clean.dg-print-theme-colors main.content,
+  html:not(.dg-note-locked) body.dg-print-clean.dg-print-theme-colors main.content * { color: var(--dg-print-theme-color, var(--dg-print-element-ink, var(--dg-print-ink, #111))) !important; }
+  html:not(.dg-note-locked) body.dg-print-clean.dg-print-theme-font main.content,
+  html:not(.dg-note-locked) body.dg-print-clean.dg-print-theme-font main.content * { font-family: var(--dg-print-theme-font, Arial) !important; }
+  html:not(.dg-note-locked) body.dg-print-clean.dg-print-theme-background main.content * { background-color: var(--dg-print-theme-background, transparent) !important; background-image: var(--dg-print-theme-image, none) !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content > header,
+  html:not(.dg-note-locked) body.dg-print-clean main.content .giscus,
+  html:not(.dg-note-locked) body.dg-print-clean main.content iframe,
+  html:not(.dg-note-locked) body.dg-print-clean main.content video,
+  html:not(.dg-note-locked) body.dg-print-clean main.content audio,
+  html:not(.dg-note-locked) body.dg-print-clean main.content button { display: none !important; }
+  html:not(.dg-note-locked) body.dg-print-clean .dg-print-heading { display: block; margin-bottom: 18pt; }
+  html:not(.dg-note-locked) body.dg-print-clean .dg-print-heading h1 { font-size: 1.8em !important; margin: 0 0 8pt !important; }
+  html:not(.dg-note-locked) body.dg-print-clean.dg-print-no-title .dg-print-heading h1 { display: none !important; }
+  html:not(.dg-note-locked) body.dg-print-clean .dg-print-date { display: none; margin: 0; font-size: 9pt; }
+  html:not(.dg-note-locked) body.dg-print-clean.dg-print-with-date .dg-print-date { display: block; }
+  html:not(.dg-note-locked) body.dg-print-clean.dg-print-no-title:not(.dg-print-with-date) .dg-print-heading { display: none; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content h1 { font-size: 1.7em !important; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content h2 {
+    font-size: 1.4em !important;
+    border-bottom: 1px solid #bbb !important;
+    border-bottom-color: color-mix(in srgb, currentColor 30%, transparent) !important;
+    padding-bottom: 3pt !important;
+  }
+  html:not(.dg-note-locked) body.dg-print-clean main.content h3 { font-size: 1.2em !important; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content h4,
+  html:not(.dg-note-locked) body.dg-print-clean main.content h5,
+  html:not(.dg-note-locked) body.dg-print-clean main.content h6 { font-size: 1em !important; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content :is(h1,h2,h3,h4,h5,h6) {
     position: static !important;
     width: auto !important;
     min-width: 0 !important;
@@ -146,19 +232,18 @@
     break-after: avoid;
     break-inside: avoid;
     margin: 16pt 0 8pt;
-    border-color: currentColor !important;
   }
-  html body.dg-print-clean.dg-print-compact main.content { line-height: 1.3 !important; }
-  html body.dg-print-clean.dg-print-compact main.content :is(h1,h2,h3,h4,h5,h6) { margin-block: 9pt 4pt !important; }
-  html body.dg-print-clean.dg-print-compact main.content :is(p,ul,ol) { margin-block: 5pt !important; }
-  html body.dg-print-clean.dg-print-no-rules main.content :is(h1,h2,h3,h4,h5,h6) { border: 0 !important; }
+  html:not(.dg-note-locked) body.dg-print-clean.dg-print-compact main.content { line-height: 1.3 !important; }
+  html:not(.dg-note-locked) body.dg-print-clean.dg-print-compact main.content :is(h1,h2,h3,h4,h5,h6) { margin-block: 9pt 4pt !important; }
+  html:not(.dg-note-locked) body.dg-print-clean.dg-print-compact main.content :is(p,ul,ol) { margin-block: 5pt !important; }
+  html:not(.dg-note-locked) body.dg-print-clean.dg-print-no-rules main.content :is(h1,h2,h3,h4,h5,h6) { border: 0 !important; }
   /* Screen themes can draw viewport-wide rules outside the printed note. */
-  html body.dg-print-clean main.content :is(h1,h2,h3,h4,h5,h6,hr)::before,
-  html body.dg-print-clean main.content :is(h1,h2,h3,h4,h5,h6,hr)::after {
+  html:not(.dg-note-locked) body.dg-print-clean main.content :is(h1,h2,h3,h4,h5,h6,hr)::before,
+  html:not(.dg-note-locked) body.dg-print-clean main.content :is(h1,h2,h3,h4,h5,h6,hr)::after {
     content: none !important;
     display: none !important;
   }
-  html body.dg-print-clean main.content hr {
+  html:not(.dg-note-locked) body.dg-print-clean main.content hr {
     position: static !important;
     width: 100% !important;
     min-width: 0 !important;
@@ -168,62 +253,83 @@
     transform: none !important;
     border: 0 !important;
     border-top: 1px solid #bbb !important;
+    border-top-color: color-mix(in srgb, currentColor 30%, transparent) !important;
   }
-  html body.dg-print-clean main.content p,
-  html body.dg-print-clean main.content li { orphans: 3; widows: 3; }
-  html body.dg-print-clean main.content pre {
+  html:not(.dg-note-locked) body.dg-print-clean main.content p,
+  html:not(.dg-note-locked) body.dg-print-clean main.content li { orphans: 3; widows: 3; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content pre {
     white-space: pre-wrap !important;
     overflow: visible !important;
     border: 1px solid #ccc !important;
     padding: 8pt !important;
     font-size: 0.85em !important;
   }
-  html body.dg-print-clean main.content code { white-space: pre-wrap !important; overflow-wrap: anywhere !important; }
-  html body.dg-print-clean main.content table { width: 100% !important; table-layout: fixed; border-collapse: collapse; font-size: 0.9em; }
-  html body.dg-print-clean main.content thead { display: table-header-group; }
-  html body.dg-print-clean main.content tr { break-inside: avoid; }
-  html body.dg-print-clean main.content :is(th,td) { border: 1px solid #bbb !important; padding: 5pt !important; overflow-wrap: anywhere !important; }
-  html body.dg-print-clean main.content :is(img,svg) { max-width: 100% !important; height: auto; break-inside: avoid; }
-  html body.dg-print-clean.dg-print-no-images main.content img { display: none !important; }
-  /* Keep the theme's callout borders, typography, spacing and reference labels. */
-  html body.dg-print-clean main.content .callout { break-inside: auto; }
-  html body.dg-print-clean main.content .callout > .callout-title { break-after: avoid; }
-  html body.dg-print-clean main.content img[data-dg-print-invert="true"] { filter: invert(1) hue-rotate(180deg) !important; }
-  html body.dg-print-clean main.content img[data-dg-print-invert="false"] { filter: none !important; }
-  /* Video disclosures print as compact citations, including the usable URL. */
-  html body.dg-print-clean main.content .callout:is([data-callout="video"], [data-callout="video-source"]) {
-    background: transparent !important; border: 0 !important; box-shadow: none !important;
-    border-radius: 0 !important; padding: 0 !important; margin: 0.8em 0 !important;
-    max-width: none !important;
-  }
-  html body.dg-print-clean main.content .callout:is([data-callout="video"], [data-callout="video-source"]) :is(.callout-icon,.callout-fold,.callout-content) { display: none !important; }
-  html body.dg-print-clean.dg-print-expand main.content .callout:is([data-callout="video"], [data-callout="video-source"]) > .callout-content { display: none !important; }
-  html body.dg-print-clean main.content .callout:is([data-callout="video"], [data-callout="video-source"]) :is(.callout-title,.callout-title-inner) { display: block !important; padding: 0 !important; }
-  html body.dg-print-clean main.content .callout:is([data-callout="video"], [data-callout="video-source"]) .callout-title-inner::before {
-    content: "VIDEO SOURCE" !important; display: block !important;
-    font-family: var(--font-interface, sans-serif); font-size: 0.7em; font-weight: 600;
-    font-style: normal; letter-spacing: 0.08em; margin-bottom: 0.2em;
-  }
-  html body.dg-print-clean main.content .callout:is([data-callout="video"], [data-callout="video-source"]) .callout-title-inner a {
-    font-family: var(--folio-heading-font, Georgia, serif); font-style: italic;
-    font-weight: 400; text-decoration: none !important;
-  }
-  html body.dg-print-clean main.content .callout:is([data-callout="video"], [data-callout="video-source"]) .callout-title-inner a::after {
-    content: attr(href) !important; display: block; margin-top: 0.2em;
-    font-family: var(--font-interface, sans-serif); font-size: 0.8em; font-style: normal;
-    font-weight: normal; overflow-wrap: anywhere;
-  }
-  html body.dg-print-clean.dg-print-expand main.content .callout.is-collapsed > :not(.callout-title) { display: block !important; }
-  html body.dg-print-clean main.content a { text-decoration: underline; }
-  html body.dg-print-clean.dg-print-link-urls main.content a[data-dg-print-url]::after { content: " (" attr(data-dg-print-url) ")"; font-size: 8pt; overflow-wrap: anywhere; }
-  html body.dg-print-clean main.content mjx-container { max-width: 100%; overflow: visible !important; }
-}
-.dg-print-preset { display: flex; align-items: center; justify-content: space-between; margin: 0 0 16px; gap: 12px; font-size: 13px; }
-.dg-print-preset select { max-width: 70%; }
-
-/* Match adaptive artwork to the exported paper, independently of reading mode. */
-@media print {
-  html body.dg-print-clean main.content img:is([src$=".svg" i], [src*=".svg?" i], [src^="data:image/svg+xml"]) {
+  html:not(.dg-note-locked) body.dg-print-clean main.content code { white-space: pre-wrap !important; overflow-wrap: anywhere !important; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content table { width: 100% !important; table-layout: fixed; border-collapse: collapse; font-size: 0.9em; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content thead { display: table-header-group; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content tr { break-inside: avoid; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content :is(th,td) { border: 1px solid #bbb !important; padding: 5pt !important; overflow-wrap: anywhere !important; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content :is(img,svg) { max-width: 100% !important; height: auto; break-inside: avoid; }
+  html:not(.dg-note-locked) body.dg-print-clean.dg-print-no-images main.content img { display: none !important; }
+  /* Match adaptive artwork to the exported paper, independently of reading mode. */
+  html:not(.dg-note-locked) body.dg-print-clean main.content img:is([src$=".svg" i], [src*=".svg?" i], [src*=".svg#" i], [src^="data:image/svg+xml" i]) {
     color-scheme: var(--dg-print-color-scheme, light) !important;
   }
+  /* Keep the theme callout borders, typography, spacing and reference labels. */
+  html:not(.dg-note-locked) body.dg-print-clean main.content .callout { break-inside: auto; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content .callout > .callout-title { break-after: avoid; }
+  html:not(.dg-note-locked) body.dg-print-clean.dg-print-expand main.content .callout.is-collapsed:not([data-callout="video"]):not([data-callout="video-source"]) > :not(.callout-title) { display: block !important; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content img[data-dg-print-invert="true"] { filter: invert(1) hue-rotate(180deg) !important; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content img[data-dg-print-invert="false"] { filter: none !important; }
+  /* Video disclosures print as compact citations, including the usable URL. */
+  html:not(.dg-note-locked) body.dg-print-clean main.content .callout:is([data-callout="video"], [data-callout="video-source"]) {
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0.8em 0 !important;
+    max-width: none !important;
+  }
+  html:not(.dg-note-locked) body.dg-print-clean main.content .callout:is([data-callout="video"], [data-callout="video-source"]) :is(.callout-icon,.callout-fold,.callout-content) { display: none !important; }
+  html:not(.dg-note-locked) body.dg-print-clean.dg-print-expand main.content .callout:is([data-callout="video"], [data-callout="video-source"]) > .callout-content { display: none !important; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content .callout:is([data-callout="video"], [data-callout="video-source"]) :is(.callout-title,.callout-title-inner) {
+    display: block !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+  }
+  html:not(.dg-note-locked) body.dg-print-clean main.content .callout:is([data-callout="video"], [data-callout="video-source"]) .callout-title-inner::before {
+    content: "VIDEO SOURCE" !important;
+    display: block !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    font-family: var(--font-interface, sans-serif);
+    font-size: 0.7em;
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.2em;
+  }
+  html:not(.dg-note-locked) body.dg-print-clean main.content .callout:is([data-callout="video"], [data-callout="video-source"]) .callout-title-inner a {
+    font-family: var(--folio-heading-font, Georgia, serif);
+    font-style: italic;
+    font-weight: 400;
+    text-decoration: none !important;
+  }
+  html:not(.dg-note-locked) body.dg-print-clean main.content .callout:is([data-callout="video"], [data-callout="video-source"]) .callout-title-inner a::after {
+    content: attr(href) !important;
+    display: block;
+    margin-top: 0.2em;
+    font-family: var(--font-interface, sans-serif);
+    font-size: 0.8em;
+    font-style: normal;
+    font-weight: normal;
+    overflow-wrap: anywhere;
+  }
+  html:not(.dg-note-locked) body.dg-print-clean main.content a { text-decoration: underline; }
+  html:not(.dg-note-locked) body.dg-print-clean.dg-print-link-urls main.content a[data-dg-print-url]::after { content: " (" attr(data-dg-print-url) ")"; font-size: 8pt; overflow-wrap: anywhere; }
+  html:not(.dg-note-locked) body.dg-print-clean main.content mjx-container { max-width: 100%; overflow: visible !important; }
 }

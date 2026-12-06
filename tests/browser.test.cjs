@@ -6,7 +6,8 @@ const http = require("node:http");
 const { chromium } = require("playwright-core");
 const root = path.resolve(__dirname, "..");
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "garden-plugin.json")));
-const chrome = process.env.CHROME_PATH || ["/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(file => fs.existsSync(file));
+const { findChrome } = require("./chrome.cjs");
+const chrome = findChrome();
 const configNames = { "resizable-panes": "DG_RESIZABLE_PANES", "toc-settings": "DG_TOC_SETTINGS", "reading-progress": "DG_READING_PROGRESS", "theme-toggle": "DG_THEME_TOGGLE", "clean-print": "DG_CLEAN_PRINT" };
 
 function fixture(url) {
