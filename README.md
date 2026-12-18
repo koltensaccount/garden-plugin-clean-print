@@ -1,97 +1,97 @@
 # Clean Print
 
-Print-ready study sheets and PDFs for your Digital Garden, with a live layout preview, readable presets, optional theme styling, and page numbers.
+Clean Print adds a print dialog with a live layout preview, study-sheet presets, optional theme styling, and CSS page numbers to Digital Garden.
 
 ![Clean Print dialog with live layout preview in a Digital Garden](screenshot.png)
 
-## What It Does
+## What it does
 
-- **Live layout preview:** Adjust paper size, orientation, margins, and text size while seeing how your note reflows before opening the browser print dialog.
-- **Readable defaults, optional theme fidelity:** Prints dark text on clean white paper by default, or lets visitors preserve your theme colors, fonts, and backgrounds (with automatic readability contrast checks).
-- **Study-ready formatting:** Includes three presets (`Standard`, `Compact Study Sheet`, `Large Text`) plus custom sizing (`8-18 pt`), optional note titles, print dates, page numbers, and external link URLs.
-- **Preserves themed callouts and visuals:** Keeps your theme callout borders and labels intact, expands collapsed callouts for print without altering the page on screen, turns `[!video]` and `[!video-source]` callouts into compact source citations with their URLs, adapts white-ink notebook exports for white paper, and matches adaptive SVG graphics to the selected paper color.
-- **Non-destructive:** Temporary print changes (such as expanded callouts or appended link URLs) are undone after printing, and clicking **Cancel** or pressing `Esc` discards unsaved preview tweaks.
+- **Live layout preview.** Adjust paper size, orientation, margins, and text size and watch the note reflow before opening the browser print dialog.
+- **Plain paper by default with optional theme styling.** Clean Print defaults to dark text on white paper. Visitors can opt in to keep theme text colors, fonts, or backgrounds, with contrast fallbacks when text is hard to read.
+- **Study-sheet presets and custom sizing.** Choose Standard, Compact Study Sheet, or Large Text, or set custom text sizes from 8 to 18 pt. Toggle note titles, print dates, page numbers, and appended link URLs.
+- **Themed callouts, video citations, and notebook exports.** Print output keeps theme callout borders and labels, expands collapsed callouts without changing screen state, replaces `[!video]` and `[!video-source]` callouts with compact source citations, adapts white-ink notebook exports for white paper, and matches adaptive SVG graphics to the paper color.
+- **Reversible DOM changes.** Temporary print changes, such as expanded callouts or appended URLs, revert after printing. Clicking Cancel or pressing `Esc` discards unsaved preview changes.
 
 ## Installation
 
-### In Obsidian (recommended)
+### Install in Obsidian
 
-1. Open **Settings > Digital Garden > Plugins > Manage plugins > Browse & install**.
-2. Until listed in the community gallery, choose **Install from GitHub** and enter `koltensaccount/garden-plugin-clean-print`.
-3. Save settings and let your Digital Garden rebuild.
+1. In Obsidian, open Settings, go to Digital Garden, then Plugins, then Manage plugins, and choose Browse and install.
+2. Until the plugin appears in the community gallery, choose Install from GitHub and enter `koltensaccount/garden-plugin-clean-print`.
+3. Save your settings and let Digital Garden rebuild.
 
-A Digital Garden site with current plugin support is required. Installation copies only the plugin files and requires no extra dependencies on your garden site.
+This requires a Digital Garden site with plugin support. Installation copies only the plugin files and adds no dependencies to your garden site.
 
 ### Manual or local repository install
 
-From a local clone of this repository, copy the plugin directly into an existing Digital Garden repo:
+From a local clone of this repository, copy the plugin into an existing Digital Garden repository:
 
 ```sh
 npm run install:garden -- /path/to/your/garden
 ```
 
-This copies `garden-plugin.json`, `assets/`, `styles/`, and `templates/` into `src/plugins/clean-print/` while keeping any existing settings intact.
+This command copies `garden-plugin.json`, `assets/`, `styles/`, and `templates/` into `src/plugins/clean-print/` and preserves existing settings.
 
 ## Usage
 
-Click the **Print note** button in the bottom footer of the left navigation sidebar (or in the bottom-left corner when navigation is hidden), or press `Ctrl+P` / `Cmd+P`.
+Click the Print note button in the footer of the left navigation sidebar, or in the bottom-left corner when navigation is hidden. You can also press `Ctrl+P` or `Cmd+P`.
 
-### Print Dialog Controls
+### Print dialog controls
 
-- **Preset:**
-  - **Standard:** `11 pt` text, `18 mm` margins (default)
-  - **Compact Study Sheet:** `10 pt` text, tighter line and heading spacing, `12 mm` margins to fit more content per page
-  - **Large Text:** `14 pt` text, `24 mm` margins
-  - **Custom:** Selected automatically when you adjust text size or margins manually
-- **Paper & Layout:** Choose `A4` or `Letter`, `Portrait` or `Landscape`, `12 mm` / `18 mm` / `24 mm` margins, and `8-18 pt` text size.
-- **Quick toggles:** Show or hide the **Note name** and **Page numbers**.
-- **Advanced options:**
-  - **Print date:** Adds today's date under the note title.
-  - **Images:** Includes or hides note images.
-  - **Expanded callouts:** Expands collapsed callouts in print while leaving them collapsed on screen.
-  - **Link addresses:** Appends full URLs after external HTTP/HTTPS links.
-  - **Theme text colors / Theme fonts / Theme backgrounds:** Independently keep your theme text colors, fonts, or backgrounds instead of plain black-on-white. Low-contrast text automatically falls back to readable ink against solid and translucent backgrounds.
-  - **Heading dividers:** Shows or hides heading bottom borders.
+- **Presets.**
+  - Standard uses `11 pt` text and `18 mm` margins by default.
+  - Compact Study Sheet uses `10 pt` text, tighter line and heading spacing, and `12 mm` margins to fit more content per page.
+  - Large Text uses `14 pt` text and `24 mm` margins.
+  - Custom activates when you manually change text size or margins.
+- **Paper and layout.** Pick `A4` or `Letter`, `Portrait` or `Landscape`, margins of `12 mm`, `18 mm`, or `24 mm`, and text sizes from `8` to `18 pt`.
+- **Quick toggles.** Show or hide the note name and page numbers.
+- **Advanced options.**
+  - Print date adds today's date under the note title.
+  - Images includes or hides note images.
+  - Expanded callouts opens collapsed callouts in print while keeping them collapsed on screen.
+  - Link addresses appends full URLs after external HTTP and HTTPS links.
+  - Theme text colors, Theme fonts, and Theme backgrounds each toggle independently. Low-contrast text falls back to readable ink on solid and translucent backgrounds.
+  - Heading dividers shows or hides heading bottom borders.
 
-Clicking **Print / PDF** saves your choices (when visitor memory is enabled) and opens your browser's native print or Save as PDF dialog. Clicking **Cancel** closes the modal and restores your previous settings.
+Clicking Print / PDF saves your choices when visitor memory is enabled and opens the browser's print or Save as PDF dialog. Clicking Cancel closes the dialog and restores your previous settings.
 
-### Callouts, Videos, SVGs, and Notebook Exports
+### Callouts, videos, SVGs, and notebook exports
 
-- **Themed callouts:** Callout borders, labels, and typography from your garden theme carry over into both the preview and print output.
-- **Video source citations:** `[!video]` and `[!video-source]` callouts print as compact `VIDEO SOURCE` citations showing the link title and URL, hiding video players and inner body content regardless of the **Link addresses** or **Expanded callouts** checkboxes. Interactive embeds (such as embedded PDFs, iframes, audio, video, and comment widgets) are omitted from print.
-- **Notebook ink adaptation:** Handwritten raster notebook exports whose filename or alt text includes `-clip-`, `-page-`, or `.notebook` (or marked with `.finenotes-dark-clip` / `data-finenotes-theme`) are checked locally so white-ink exports invert cleanly onto white paper without modifying source files or ordinary photographs. Cross-origin images that block canvas pixel inspection fall back to `data-finenotes-theme` markers.
-- **Adaptive SVGs:** SVG images automatically match the selected export paper (light palette on white paper, dark palette when using a dark theme background) without changing how they look on screen and without double-inverting.
+- **Themed callouts.** Callout borders, labels, and typography from your garden theme carry into both the preview and print output.
+- **Video source citations.** `[!video]` and `[!video-source]` callouts print as `VIDEO SOURCE` citations showing the link title and URL, regardless of the Link addresses or Expanded callouts checkboxes. Interactive embeds, including embedded PDFs, iframes, audio, video, and comment widgets, do not print.
+- **Notebook ink adaptation.** Raster notebook exports whose filename or alt text contains `-clip-`, `-page-`, or `.notebook`, or that carry `.finenotes-dark-clip` or `data-finenotes-theme`, are inspected locally so white-ink exports invert onto white paper without changing source files or photographs. Cross-origin images that block canvas pixel reads fall back to `data-finenotes-theme` markers.
+- **Adaptive SVGs.** SVG images match the selected paper color, using a light palette on white paper and a dark palette on dark theme backgrounds, without changing screen rendering or double-inverting.
 
-### Printing Tips & Browser Notes
+### Printing tips and browser notes
 
-- **Live preview vs. final PDF:** The preview shows continuous layout, spacing, and styling, not exact page breaks or page numbers. Always check the browser print preview before saving a PDF.
-- **Page numbers:** CSS page numbering (`Page X of Y`) requires Chromium 131+ (Chrome or Edge); other browsers may omit page numbers. Turn off **Headers and footers** in your browser print dialog to avoid duplicates.
-- **Browser print dialog settings:** Keep scale at `100%`, margins at **Default**, and match the paper size selected in Clean Print. If you enable **Theme backgrounds**, make sure **Background graphics** is enabled in your browser print dialog.
-- **Custom webfonts:** Cross-origin webfonts may fall back in the preview pane while printing normally in the native browser print dialog.
+- **Preview versus final PDF.** The live preview shows layout, spacing, and styling continuously, not exact page breaks or page numbers. Check the browser print preview before saving a PDF.
+- **Page numbers.** CSS `Page X of Y` numbering requires Chromium 131 or newer in Chrome or Edge. Other browsers may omit page numbers. Turn off Headers and footers in your browser print dialog to prevent duplicate labels.
+- **Browser print settings.** Keep scale at `100%`, margins at Default, and match the paper size selected in Clean Print. If you turn on Theme backgrounds, enable Background graphics in the browser print dialog.
+- **Custom webfonts.** Cross-origin webfonts may fall back in the preview pane while printing normally in the browser print dialog.
 
-## Plugin Settings (Obsidian)
+## Plugin settings in Obsidian
 
-Configure defaults in **Settings > Digital Garden > Plugins > Clean Print**:
+Configure defaults in Obsidian under Settings, then Digital Garden, then Plugins, then Clean Print:
 
-| Key | Setting | Options / Type | Default |
+| Key | Setting | Options or type | Default |
 | --- | --- | --- | --- |
 | `includeTitle` | Include note name by default | Boolean | `true` |
 | `pageNumbers` | Include page numbers by default | Boolean | `true` |
 | `rememberOptions` | Remember visitor print options | Boolean | `true` |
 | `defaultPreset` | Default print preset | `"Standard"`, `"Compact Study Sheet"`, `"Large Text"` | `"Standard"` |
 
-When `rememberOptions` is enabled, a visitor's submitted choices are stored locally in their browser (`localStorage`). Storage errors fail gracefully without blocking printing.
+When `rememberOptions` is enabled, the browser stores submitted choices locally in `localStorage`. Storage errors do not block printing.
 
-## Compatibility, Privacy & Accessibility
+## Compatibility, privacy, and accessibility
 
-- **Locked notes (`note-lock`):** Clean Print disables its print button, print dialog, `Ctrl+P` / `Cmd+P` shortcut, and print styling while a note is locked. Unlocking the note automatically restores normal printing.
-- **Collapsed headings (`heading-folding`):** Sections collapsed on screen automatically print in full without changing their collapsed state on screen.
-- **Canvas pages:** Clean Print leaves Digital Garden canvas pages untouched so default browser behavior applies.
-- **Keyboard & accessibility:** Supports `Ctrl+P` / `Cmd+P` to open (leaving `Ctrl+Shift+P` / `Cmd+Shift+P` untouched), `Esc` to cancel, consistent focus outlines, accessible labels, touch-friendly controls, and responsive stacking on narrow screens without affecting your screen reading preferences.
+- **Locked notes with `note-lock`.** Clean Print disables its print button, print dialog, `Ctrl+P` and `Cmd+P` shortcut, and print styles while a note is locked. Unlocking the note restores normal printing.
+- **Collapsed headings with `heading-folding`.** Sections folded on screen print in full while staying folded on screen.
+- **Canvas pages.** Clean Print leaves Digital Garden canvas pages unchanged so default browser printing applies.
+- **Keyboard and accessibility.** Press `Ctrl+P` or `Cmd+P` to open Clean Print, while `Ctrl+Shift+P` and `Cmd+Shift+P` remain untouched. Press `Esc` to cancel. Controls include focus outlines, accessible labels, touch-sized hit areas, and narrow-screen stacking without altering screen reading preferences.
 
 ## Development
 
-Requires Node.js 22+ and an installed Chrome, Edge, or Playwright Chromium browser (override binary lookup with `CHROME_PATH`):
+Development requires Node.js 22 or newer and an installed Chrome, Edge, or Playwright Chromium browser. Set `CHROME_PATH` to specify a browser binary:
 
 ```sh
 npm ci
@@ -99,7 +99,7 @@ npm run check
 npm test
 ```
 
-`npm run check` validates the manifest, settings, paths, and JavaScript syntax. `npm test` runs Playwright browser tests (`window.print()` is stubbed so no OS print dialog opens). See [VALIDATION.md](VALIDATION.md) for current verification details.
+`npm run check` validates the manifest, settings, paths, and JavaScript syntax. `npm test` runs Playwright browser tests with `window.print()` stubbed so no operating system print dialog opens. See [VALIDATION.md](VALIDATION.md) for verification details.
 
 ## License
 
